@@ -48,6 +48,29 @@ expect_warning(
 expect_equal(sample_input(10), sample_input(10))
 expect_equal(sample_input(1, n = 10), rep(1, 10))
 
+### input length 0 should return error
+expect_error(
+  sample_input(numeric(0)),
+  "input must not be length 0"
+)
+
+### n need to be greater than 0
+expect_error(
+  sample_input(10, n = - 0.5),
+  "n must be greater than 0"
+)
+
+### Sampling of vector works and should be replicable
+set.seed(1234)
+expect_equal(
+  sample_input(c(1, 2, 3, 4), n = 10),
+  c(4, 4, 2, 2, 1, 4, 3, 1, 1, 2)
+)
+expect_equal(
+  sample_input(c(1, 2, 3, 4)),
+  4
+)
+
 ## RandomInput ----
 ### Test one sample
 var1 <- set_random("rbeta", shape1 = 1, shape2 = 3, ncp = 0)
@@ -62,7 +85,7 @@ expect_equal(length(sample_input(var1, n = 10)), 10)
 
 ## BirdInput ----
 
-wte <- define_bird(
+wte_test <- define_bird(
   species = "Wedge-tailed Eagle",
   bird_length = set_random("rnorm", mean = 0.945, sd = 0.2),
   bird_speed = set_random("runif", min = 7, max = 17),
@@ -72,10 +95,10 @@ wte <- define_bird(
   avoidance_static = 0.9999
 )
 
-expect_equal(round(mean(sample_input(wte, n = 10000)$bird_length), 3), 0.94, tolerance = 0.01)
+expect_equal(round(mean(sample_input(wte_test, n = 10000)$bird_length), 3), 0.94, tolerance = 0.01)
 
 ## TurbineInput ----
-v90_single <- define_turbine(
+v90_test <- define_turbine(
   model_id = "Vesta V90",
   blade_length = 44,
   blade_thickness_narrow = 0.07,
@@ -95,4 +118,4 @@ v90_single <- define_turbine(
   prop_operational = 0.98
 )
 
-expect_equal(round(mean(sample_input(v90_single, n = 10000)$rpm), 3), 15.04, tolerance = 0.01)
+expect_equal(round(mean(sample_input(v90_test, n = 10000)$rpm), 3), 15.04, tolerance = 0.01)

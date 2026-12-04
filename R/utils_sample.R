@@ -74,6 +74,7 @@ is.randInput <- function(x) inherits(x, "randInput")
 #'
 #' sample_input(17)  # fixed input
 #' sample_input(17, n=10)  # fixed input, replicated
+#' sample_input(c(1, 2, 3, 4), n=10)  # vector input, sampled with replacement
 #'
 #' @export
 sample_input <- function(input, ...) UseMethod("sample_input", input)
@@ -123,9 +124,14 @@ sample_input.turbineInput <- function(input, ..., n = 1) {
 
 #' @rdname sample_input
 #'
+#' @param n integer. The number of samples to draw or the number of replications. Defaults to 1.
+#' 
 #' @export
 sample_input.default <- function(input, ..., n = 1) {
+
+  stopifnot("input must not be length 0" = length(input) > 0)
+  stopifnot("n must be greater than 0" = n > 0)
   
-  return(rep( input, n))
+  return(input[sample.int(length(input), size = n, replace = TRUE)])
 }
 

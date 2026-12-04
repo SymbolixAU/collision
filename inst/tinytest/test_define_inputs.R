@@ -156,7 +156,7 @@ expect_identical(
   )
 )
 
-expect_equal(lst_samp$bird_length, 1.373851, tolerance = 0.00001)
+expect_equal(lst_samp$bird_length, 2.024797, tolerance = 0.00001)
 
 rm(lst_chk, lst_samp)
 
@@ -618,7 +618,7 @@ expect_identical(
 
 
 lst_samp <- lapply(lst_chk, sample_input)
-expect_equal(lst_samp$prop_operational, 0.9836492, tolerance = 0.00001)
+expect_equal(lst_samp$prop_operational, 0.9898281, tolerance = 0.00001)
 
 
 ## check internal data set has not got out of sync---------

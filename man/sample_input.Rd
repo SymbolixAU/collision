@@ -23,7 +23,7 @@ sample_input(input, ...)
 
 \item{...}{Additional parameters passed to methods.}
 
-\item{n}{integer. The number of samples to draw. Defaults to 1.}
+\item{n}{integer. The number of samples to draw or the number of replications. Defaults to 1.}
 }
 \description{
 Returns sampled value for random or fixed inputs
@@ -37,5 +37,6 @@ sample_input(var1, n=10) # samole 10 values
 
 sample_input(17)  # fixed input
 sample_input(17, n=10)  # fixed input, replicated
+sample_input(c(1, 2, 3, 4), n=10)  # vector input, sampled with replacement
 
 }

@@ -10,6 +10,10 @@
 #' The time interval is not adjusted (i.e. if you input flights / min, it will
 #' output flights / min).
 #' 
+#' ## turbine_flights_from_summary
+#' [turbine_flights_from_summary()] uses [cluster_correction_a()] when `df_turbines`
+#' is not NULL and uses [cluster_correction_l()] otherwise
+#' 
 #' @param obs_flux numeric; number of flights through one unit area of vertical space
 #'    per unit time as output by [obs_flux()] or similar.
 #' @param spatial_correction numeric; factor to correct flux for spatial considerations. 
