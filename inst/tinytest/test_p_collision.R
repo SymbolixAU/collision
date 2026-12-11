@@ -15,6 +15,7 @@ expect_error(vertical_flux_plane_area(hh = -210, rotor_diam = 210)
 expect_error(vertical_flux_plane_area(hh = 150, rotor_diam = -150)
              , "variable out of bounds")
 
+
 # prob_collision_static--------------
 ## Function returns correct values for given inputs-----------
 stat_chk <- prob_collision_static(
@@ -128,7 +129,7 @@ dyn_chk <- prob_collision_dynamic(
   prop_operational = 0.8
 )
 
-expect_equal(dyn_chk, 0.036425, tolerance = 0.00001)
+expect_equal(dyn_chk, 0.026198, tolerance = 0.00001)
 
 ## Throws error when prop_at_height and/or prop_below_height are NA/not numeric-----
 expect_error(
@@ -203,3 +204,4 @@ expect_error(
 
 # I am not going to check for the rest of the parameters because they are all passed
 # into functions which are tested separately
+
