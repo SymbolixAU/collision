@@ -18,7 +18,7 @@ library(data.table)
 library(Distance)
 #> Loading required package: mrds
 #> This is mrds 3.0.1
-#> Built: R 4.6.0; ; 2026-04-24 22:38:47 UTC; unix
+#> Built: R 4.6.0; ; 2026-04-25 01:43:41 UTC; unix
 #> 
 #> Attaching package: 'Distance'
 #> The following object is masked from 'package:mrds':
@@ -512,7 +512,7 @@ df_turbines$n_collision <- n_collision(
 
 ## For a final result, sum all turbines
 sum(df_turbines$n_collision)
-#> [1] 1.882086
+#> [1] 1.354066
 ```
 
 ------------------------------------------------------------------------

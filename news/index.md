@@ -1,5 +1,7 @@
 # Changelog
 
+## collision (development version)
+
 ## collision 1.1.0
 
 - [issue13 and

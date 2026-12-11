@@ -154,7 +154,7 @@ p_coll_dyn <- prob_collision_dynamic(
 )
 
 p_coll_dyn + p_coll_static
-#> [1] 0.0787001
+#> [1] 0.06617225
 ```
 
 #### Hang on - what’s that `edr`?
