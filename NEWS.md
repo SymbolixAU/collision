@@ -1,4 +1,13 @@
+# collision (development version)
+
 # collision (public beta)
+
+# 1.1.1 (WIP)
+
+* Minor update of presented area maths - made minor refinements to the geometry. In testing does not materially change results
+  - replaced blade_length with 0.5*rotor_diameter
+  - refined calculation of `swept_area_side` in `swept_area_transit`
+  - transit time was historically calculated using 2*`bird_length` for reasons lost to the sands of time. Changed to be `bird_length` which is more conservative but we think more correct.
 
 # collision 1.1.0 
 
