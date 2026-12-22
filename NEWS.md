@@ -4,6 +4,7 @@
 
 # 1.1.1 (WIP)
 
+* Updated to use the correct package functiion when referencing lnorm in the vignettes
 * Minor update of presented area maths - made minor refinements to the geometry. In testing does not materially change results
   - replaced blade_length with 0.5*rotor_diameter
   - refined calculation of `swept_area_side` in `swept_area_transit`
